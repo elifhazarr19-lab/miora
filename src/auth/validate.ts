@@ -23,6 +23,9 @@ export function authErrorText(code: string | undefined): string {
     case 'signup_disabled': return 'Yeni kayıtlar şu an kapalı.'
     case 'over_request_rate_limit':
     case 'over_email_send_rate_limit': return 'Çok fazla deneme yapıldı. Birkaç dakika bekleyip yeniden dene.'
-    default: return 'Sunucuya ulaşamadım. Bağlantını kontrol edip yeniden dene.'
+    case 'validation_failed': return 'Bilgiler kabul edilmedi. E-posta adresini kontrol edip yeniden dene.'
+    case undefined: return 'Sunucuya ulaşamadım. Bağlantını kontrol edip yeniden dene.'
+    // Sunucu yanıt verdi ama beklenmeyen bir nedenle reddetti: bağlantıyı suçlama, kodu göster.
+    default: return `Sunucu isteği tamamlayamadı. Biraz sonra yeniden dene. (Kod: ${code})`
   }
 }

@@ -14,9 +14,19 @@ async function expectAttached(page: Page) {
   }).toEqual({ altında: 6, sağda: 0 })
 }
 
-async function openMenu(page: Page) {
+/**
+ * Kartların açılış animasyonu bitene kadar bekler. Beklenmezse Playwright hareketli düğmeye basamaz ve
+ * yeniden denerken sayfayı kaydırır; test de kaydırılmış bir sayfadan başlar.
+ */
+async function openLab(page: Page) {
   await page.goto('/dev/lab.html?dolu=1')
   await expect(page.locator('.react-grid-item')).toHaveCount(7)
+  await page.locator('.canvas-grid').evaluate((grid) => Promise.all(grid.getAnimations({ subtree: true })
+    .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => {}))))
+}
+
+async function openMenu(page: Page) {
+  await openLab(page)
   await trigger(page).click()
   await expect(menu(page)).toBeVisible()
   await expectAttached(page)
@@ -28,6 +38,7 @@ test.describe('masaüstü', () => {
   test('küçük kaydırmada açık kalır ve düğmesini izler', async ({ page }) => {
     await openMenu(page)
     const before = await scrollY(page)
+    expect(before).toBe(0)
     await page.mouse.wheel(0, 60)
     await expect.poll(() => scrollY(page)).toBeGreaterThan(before + 30)
     await expect(menu(page)).toBeVisible()
@@ -37,8 +48,7 @@ test.describe('masaüstü', () => {
   })
 
   test('kaydırma sürerken açılınca da kapanmaz', async ({ page }) => {
-    await page.goto('/dev/lab.html?dolu=1')
-    await expect(page.locator('.react-grid-item')).toHaveCount(7)
+    await openLab(page)
     // Kaydırma olayı tıklamadan sonraki karede gelir; arada bir görülen hatanın kesin hâli budur.
     await trigger(page).evaluate((button: HTMLElement) => { window.scrollBy(0, 40); button.click() })
     await expect.poll(() => scrollY(page)).toBe(40)
