@@ -3,7 +3,7 @@
 An AI-native personal canvas. You start with an empty canvas, describe what you need in plain Turkish, preview the widget that is proposed, and keep it only if you approve it.
 
 **Live demo:** https://miora-bice.vercel.app  
-**Demo video:** _to be added_
+**Demo video:** https://youtu.be/NOtw-Vu0CC4
 
 ![The empty canvas of a new account](docs/screenshots/01-empty-canvas.png)
 
