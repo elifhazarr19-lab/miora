@@ -66,7 +66,7 @@ Grants are a second layer. Visitors who are not signed in (`anon`) have no privi
 
 ## Run locally
 
-Requires Node.js 22.12 or newer.
+Requires Node.js 24.
 
 ```powershell
 npm install
@@ -86,6 +86,21 @@ npm run dev
 Supabase Auth settings used: email provider on, *Confirm email* off, minimum password length 8.
 
 The design lab at `http://localhost:5173/dev/lab.html?dolu=1` uses in-memory data and fixed responses. It is not part of the production build.
+
+## Deploy to Vercel
+
+`vercel.json` selects the Vite preset, runs `POST /api/intent` in Dublin (`dub1`), close to the Supabase project, and sets basic security headers.
+
+Set these in **Project Settings > Environment Variables** before the first deployment:
+
+| Name | Secret | Used by |
+|---|---|---|
+| `VITE_SUPABASE_URL` | No | Browser and function |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | No | Browser and function |
+| `GEMINI_API_KEY` | **Yes** | Function only |
+| `GEMINI_MODEL` | No, optional | Function only |
+
+The `VITE_` values are embedded at build time, so redeploy after changing them.
 
 ## Checks
 
