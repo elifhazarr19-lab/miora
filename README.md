@@ -5,6 +5,8 @@ An AI-native personal canvas. You start with an empty canvas, describe what you 
 **Live demo:** https://miora-bice.vercel.app  
 **Demo video:** _to be added_
 
+![The empty canvas of a new account](docs/screenshots/01-empty-canvas.png)
+
 | Desktop | Mobile |
 |---|---|
 | ![Canvas with four widgets on desktop](docs/screenshots/02-canvas-desktop.png) | ![The same canvas on a phone-sized screen](docs/screenshots/04-canvas-mobile.png) |
