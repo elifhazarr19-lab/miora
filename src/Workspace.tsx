@@ -30,7 +30,7 @@ export function Workspace({ account, store, intent, onSignOut }: Props) {
   const [text, setText] = useState('')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [leavingId, setLeavingId] = useState<string | null>(null)
-  const [dialog, setDialog] = useState<{ kind: 'signout' } | { kind: 'delete' | 'place'; id: string } | null>(null)
+  const [dialog, setDialog] = useState<{ kind: 'signout' | 'privacy' } | { kind: 'delete' | 'place'; id: string } | null>(null)
   const historyKey = `miora:istekler:${account.id}`
   const [history, setHistory] = useState(() => readLocal(historyKey, isTextList, []))
   const input = useRef<HTMLTextAreaElement>(null)
@@ -150,7 +150,7 @@ export function Workspace({ account, store, intent, onSignOut }: Props) {
       <CommandDock
         inputRef={input} text={text} setText={setText} state={state} history={history}
         selectedTitle={selected && selected.type !== 'broken' ? titleOf(selected) : null} onClearSelection={() => setSelectedId(null)}
-        onSend={send} onCancel={command.cancel}
+        onSend={send} onCancel={command.cancel} onPrivacy={() => setDialog({ kind: 'privacy' })}
       >
         {(state.stage === 'proposal' || state.stage === 'saving') && (
           <Sheet proposal={state.proposal} items={items} saving={state.stage === 'saving'} onAccept={() => void accept()} onReject={reject}
@@ -162,6 +162,15 @@ export function Workspace({ account, store, intent, onSignOut }: Props) {
           <button type="button" className="button button--quiet" onClick={() => setDialog(null)}>Kal</button>
           <button type="button" className="button button--primary" onClick={() => { setDialog(null); onSignOut().catch(() => fail('Çıkış yapılamadı. Yeniden dene.')) }}>Çıkış yap</button>
         </>}><p>Kartların kayıtlı. Döndüğünde aynı yerde olacaklar.</p></Dialog>
+      )}
+      {dialog?.kind === 'privacy' && (
+        <Dialog title="Yazdıkların nereye gidiyor?" onClose={() => setDialog(null)} actions={
+          <button type="button" className="button button--primary" onClick={() => setDialog(null)}>Anladım</button>
+        }>
+          <p>Her istekte yazdığın cümle ve tuvalindeki kartların içeriği Google Gemini’ye gönderilir.</p>
+          <p>MIORA Gemini’nin ücretsiz katmanını kullanır. Google bu içerikleri kendi ürünlerini geliştirmek için kullanabilir.</p>
+          <p>Bu yüzden şifre, T.C. kimlik numarası, kart veya banka bilgisi, sağlık bilgisi gibi özel şeyleri isteklerine ve kartlarına yazma.</p>
+        </Dialog>
       )}
       {dialog?.kind === 'delete' && target && (
         <Dialog title="Kart silinsin mi?" onClose={() => setDialog(null)} actions={<>

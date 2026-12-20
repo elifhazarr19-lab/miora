@@ -1,8 +1,9 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
+import { devApi } from './server/devApi.ts'
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), devApi()],
   server: { port: 5173, strictPort: true },
   test: {
     environment: 'node',

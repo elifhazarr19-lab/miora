@@ -310,6 +310,7 @@ em { font-style: italic; color: var(--wine); }
 .dialog-inner { padding: 26px; }
 .dialog h2 { font: 470 27px/1.15 var(--serif); letter-spacing: -.02em; margin-bottom: 10px; }
 .dialog p { color: var(--plum-soft); overflow-wrap: anywhere; }
+.dialog p + p { margin-top: 10px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
 .place { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; margin-top: 20px; }
 .place-cross { display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; }

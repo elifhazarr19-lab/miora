@@ -38,5 +38,5 @@ export const intentRequestSchema = z.strictObject({
 })
 export type IntentRequest = z.infer<typeof intentRequestSchema>
 
-export const errorCodes = ['auth', 'bad_request', 'rate_limit', 'quota', 'timeout', 'invalid_output', 'unavailable'] as const
+export const errorCodes = ['auth', 'bad_request', 'rate_limit', 'quota', 'timeout', 'invalid_output', 'not_configured', 'unavailable'] as const
 export type IntentErrorCode = (typeof errorCodes)[number]

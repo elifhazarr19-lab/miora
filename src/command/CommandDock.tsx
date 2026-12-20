@@ -4,7 +4,7 @@ import { MAX_PROMPT } from '../../shared/intent.ts'
 import { Menu } from '../ui/Menu.tsx'
 import type { CommandState } from './useCommand.ts'
 
-const STEPS = ['Alındı', 'Çözümleniyor', 'Hazırlandı', 'Onayında'] as const
+const STEPS = ['Gönderiliyor', 'Çözümleniyor', 'Hazırlanıyor', 'Onayını bekliyor'] as const
 
 function Status({ state }: { state: CommandState }) {
   if (state.stage === 'idle') return null
@@ -15,7 +15,7 @@ function Status({ state }: { state: CommandState }) {
     if (state.proposal.action === 'unsupported') return null
     if (state.proposal.action === 'clarify') return <p>Cevabını bekliyorum.</p>
   }
-  const at = state.stage === 'received' ? 0 : state.stage === 'analysing' ? 1 : 3
+  const at = state.stage === 'received' ? 0 : state.stage === 'analysing' ? 1 : state.stage === 'preparing' ? 2 : 3
   return (
     <ol className="dock-steps" aria-label="İsteğin durumu">
       {STEPS.map((step, i) => <li key={step} data-state={i < at ? 'done' : i === at ? 'now' : 'next'} aria-current={i === at ? 'step' : undefined}>{step}</li>)}
@@ -33,13 +33,14 @@ interface Props {
   onClearSelection: () => void
   onSend: (text: string) => void
   onCancel: () => void
+  onPrivacy: () => void
   children?: ReactNode
 }
 
-export function CommandDock({ inputRef, text, setText, state, history, selectedTitle, onClearSelection, onSend, onCancel, children }: Props) {
+export function CommandDock({ inputRef, text, setText, state, history, selectedTitle, onClearSelection, onSend, onCancel, onPrivacy, children }: Props) {
   const [recall, setRecall] = useState(-1)
   const form = useRef<HTMLFormElement>(null)
-  const busy = state.stage === 'received' || state.stage === 'analysing' || state.stage === 'saving'
+  const busy = state.stage === 'received' || state.stage === 'analysing' || state.stage === 'preparing' || state.stage === 'saving'
 
   useLayoutEffect(() => {
     const el = inputRef.current
@@ -95,7 +96,7 @@ export function CommandDock({ inputRef, text, setText, state, history, selectedT
           <button type="submit" className="dock-send" aria-label="Gönder" data-tip="Gönder" disabled={!text.trim() || busy}><ArrowUp size={20} /></button>
         )}
       </form>
-      <p className="dock-note">İstek ve kartların Google Gemini ile işlenir; hassas bilgi yazma.</p>
+      <p className="dock-note">İstek ve kartların Google Gemini ile işlenir; hassas bilgi yazma. <button type="button" className="text-button" onClick={onPrivacy}>Ayrıntı</button></p>
     </div>
   )
 }

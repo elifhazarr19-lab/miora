@@ -8,6 +8,7 @@ export const ERROR_TEXT: Record<IntentErrorCode | 'offline', string> = {
   quota: 'Yapay zekânın bugünkü kullanım sınırı doldu. Kartların yerinde, yalnızca yeni istekler bekleyecek.',
   timeout: 'Yanıt beklenenden uzun sürdü, isteği durdurdum. Yeniden dener misin?',
   invalid_output: 'Yapay zekâ geçerli bir kart üretemedi, bu yüzden hiçbir şey eklemedim. İsteğini biraz daha açık yazabilirsin.',
+  not_configured: 'Yapay zekâ bağlantısının ayarında bir sorun var. Kartların yerinde; istekler ayar düzelince çalışacak.',
   unavailable: 'Yapay zekâ servisine şu an ulaşılamıyor. Biraz sonra yeniden dene.',
   offline: 'İnternet bağlantısı yok gibi görünüyor. Bağlantını kontrol et.',
 }

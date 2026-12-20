@@ -1,0 +1,826 @@
+{
+  "now": "2026-12-20T15:00:00.000Z",
+  "timeZone": "Europe/Istanbul",
+  "cases": [
+    {
+      "name": "countdown",
+      "prompt": "Final sınavıma 15 Ocak 2027 saat 09:00'a geri sayım ekle",
+      "selectedId": null,
+      "widgets": [],
+      "modelOutput": {
+        "action": "CREATE",
+        "userMessage": "15 Ocak sabahı 09:00'a sayan bir geri sayım hazırladım.",
+        "widgetType": "countdown",
+        "widgetId": null,
+        "widgetConfig": {
+          "title": "Final sınavı",
+          "targetLocal": "2027-01-15T09:00",
+          "showProgress": false
+        },
+        "layout": null,
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "create",
+        "message": "15 Ocak sabahı 09:00'a sayan bir geri sayım hazırladım.",
+        "widget": {
+          "type": "countdown",
+          "config": {
+            "title": "Final sınavı",
+            "target": "2027-01-15T06:00:00.000Z",
+            "startedAt": "2026-12-20T15:00:00.000Z",
+            "showProgress": false
+          }
+        },
+        "layout": null
+      },
+      "live": {
+        "action": "create",
+        "widget": {
+          "type": "countdown",
+          "config": {
+            "target": "2027-01-15T06:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "todo",
+      "prompt": "Bugün yapacaklarım için bir liste oluştur",
+      "selectedId": null,
+      "widgets": [],
+      "modelOutput": {
+        "action": "CREATE",
+        "userMessage": "Bugün için boş bir liste hazırladım.",
+        "widgetType": "todo",
+        "widgetId": null,
+        "widgetConfig": {
+          "title": "Bugün",
+          "tasks": []
+        },
+        "layout": null,
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "create",
+        "message": "Bugün için boş bir liste hazırladım.",
+        "widget": {
+          "type": "todo",
+          "config": {
+            "title": "Bugün",
+            "items": []
+          }
+        },
+        "layout": null
+      },
+      "live": {
+        "action": "create",
+        "widget": {
+          "type": "todo",
+          "config": {
+            "items": []
+          }
+        }
+      }
+    },
+    {
+      "name": "todo-gorevli",
+      "prompt": "Bugün için liste yap: rapor yaz, markete git",
+      "selectedId": null,
+      "widgets": [],
+      "modelOutput": {
+        "action": "CREATE",
+        "userMessage": "İki görevli bir liste hazırladım.",
+        "widgetType": "todo",
+        "widgetId": null,
+        "widgetConfig": {
+          "title": "Bugün",
+          "tasks": [
+            {
+              "id": null,
+              "text": "Rapor yaz",
+              "done": false
+            },
+            {
+              "id": null,
+              "text": "Markete git",
+              "done": false
+            }
+          ]
+        },
+        "layout": null,
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "create",
+        "message": "İki görevli bir liste hazırladım.",
+        "widget": {
+          "type": "todo",
+          "config": {
+            "title": "Bugün",
+            "items": [
+              {
+                "id": "*",
+                "text": "Rapor yaz",
+                "done": false
+              },
+              {
+                "id": "*",
+                "text": "Markete git",
+                "done": false
+              }
+            ]
+          }
+        },
+        "layout": null
+      },
+      "live": {
+        "action": "create",
+        "widget": {
+          "type": "todo",
+          "config": {}
+        }
+      }
+    },
+    {
+      "name": "note",
+      "prompt": "Proje fikirlerimi yazabileceğim bir not aç",
+      "selectedId": null,
+      "widgets": [],
+      "modelOutput": {
+        "action": "CREATE",
+        "userMessage": "Proje fikirlerin için boş bir not hazırladım.",
+        "widgetType": "note",
+        "widgetId": null,
+        "widgetConfig": {
+          "title": "Proje fikirleri",
+          "text": ""
+        },
+        "layout": null,
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "create",
+        "message": "Proje fikirlerin için boş bir not hazırladım.",
+        "widget": {
+          "type": "note",
+          "config": {
+            "title": "Proje fikirleri",
+            "text": ""
+          }
+        },
+        "layout": null
+      },
+      "live": {
+        "action": "create",
+        "widget": {
+          "type": "note",
+          "config": {}
+        }
+      }
+    },
+    {
+      "name": "pomodoro",
+      "prompt": "25 dakikalık bir pomodoro sayacı ekle",
+      "selectedId": null,
+      "widgets": [],
+      "modelOutput": {
+        "action": "CREATE",
+        "userMessage": "25 dakikalık odak, 5 dakikalık mola hazırladım.",
+        "widgetType": "pomodoro",
+        "widgetId": null,
+        "widgetConfig": {
+          "title": "Odak",
+          "focusMinutes": 25,
+          "breakMinutes": 5
+        },
+        "layout": null,
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "create",
+        "message": "25 dakikalık odak, 5 dakikalık mola hazırladım.",
+        "widget": {
+          "type": "pomodoro",
+          "config": {
+            "title": "Odak",
+            "focusMinutes": 25,
+            "breakMinutes": 5
+          }
+        },
+        "layout": null
+      },
+      "live": {
+        "action": "create",
+        "widget": {
+          "type": "pomodoro",
+          "config": {
+            "focusMinutes": 25
+          }
+        }
+      }
+    },
+    {
+      "name": "clock",
+      "prompt": "Tokyo'nun saatini göster",
+      "selectedId": null,
+      "widgets": [],
+      "modelOutput": {
+        "action": "CREATE",
+        "userMessage": "Tokyo saatini hazırladım.",
+        "widgetType": "clock",
+        "widgetId": null,
+        "widgetConfig": {
+          "title": "Tokyo",
+          "timeZone": "Asia/Tokyo",
+          "showSeconds": false
+        },
+        "layout": null,
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "create",
+        "message": "Tokyo saatini hazırladım.",
+        "widget": {
+          "type": "clock",
+          "config": {
+            "title": "Tokyo",
+            "timeZone": "Asia/Tokyo",
+            "showSeconds": false
+          }
+        },
+        "layout": null
+      },
+      "live": {
+        "action": "create",
+        "widget": {
+          "type": "clock",
+          "config": {
+            "timeZone": "Asia/Tokyo"
+          }
+        }
+      }
+    },
+    {
+      "name": "link",
+      "prompt": "github.com için bağlantı kartı ekle",
+      "selectedId": null,
+      "widgets": [],
+      "modelOutput": {
+        "action": "CREATE",
+        "userMessage": "GitHub için bir bağlantı hazırladım.",
+        "widgetType": "link",
+        "widgetId": null,
+        "widgetConfig": {
+          "title": "GitHub",
+          "url": "github.com",
+          "description": ""
+        },
+        "layout": null,
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "create",
+        "message": "GitHub için bir bağlantı hazırladım.",
+        "widget": {
+          "type": "link",
+          "config": {
+            "title": "GitHub",
+            "url": "https://github.com",
+            "description": ""
+          }
+        },
+        "layout": null
+      },
+      "live": {
+        "action": "create",
+        "widget": {
+          "type": "link",
+          "config": {}
+        }
+      }
+    },
+    {
+      "name": "progress",
+      "prompt": "320 sayfalık kitabımın 184 sayfasını okudum, ilerlememi göster",
+      "selectedId": null,
+      "widgets": [],
+      "modelOutput": {
+        "action": "CREATE",
+        "userMessage": "Kitabının ilerlemesini hazırladım.",
+        "widgetType": "progress",
+        "widgetId": null,
+        "widgetConfig": {
+          "title": "Kitap",
+          "current": 184,
+          "target": 320,
+          "unit": "sayfa"
+        },
+        "layout": null,
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "create",
+        "message": "Kitabının ilerlemesini hazırladım.",
+        "widget": {
+          "type": "progress",
+          "config": {
+            "title": "Kitap",
+            "current": 184,
+            "target": 320,
+            "unit": "sayfa"
+          }
+        },
+        "layout": null
+      },
+      "live": {
+        "action": "create",
+        "widget": {
+          "type": "progress",
+          "config": {
+            "current": 184,
+            "target": 320
+          }
+        }
+      }
+    },
+    {
+      "name": "update",
+      "prompt": "Geri sayıma ilerleme çubuğu ekle",
+      "selectedId": null,
+      "widgets": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "widget": {
+            "type": "countdown",
+            "config": {
+              "title": "Final sınavı",
+              "target": "2027-01-15T06:00:00.000Z",
+              "startedAt": "2026-12-01T09:00:00.000Z",
+              "showProgress": false
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "widget": {
+            "type": "todo",
+            "config": {
+              "title": "Bugün",
+              "items": [
+                {
+                  "id": "a1",
+                  "text": "Test raporunu bitir",
+                  "done": true
+                },
+                {
+                  "id": "a2",
+                  "text": "Markete uğra",
+                  "done": false
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "modelOutput": {
+        "action": "UPDATE",
+        "userMessage": "Geri sayıma ilerleme çubuğu ekliyorum.",
+        "widgetType": "countdown",
+        "widgetId": "k1",
+        "widgetConfig": {
+          "title": "Final sınavı",
+          "targetLocal": "2027-01-15T09:00",
+          "showProgress": true
+        },
+        "layout": null,
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "update",
+        "message": "Geri sayıma ilerleme çubuğu ekliyorum.",
+        "targetId": "00000000-0000-4000-8000-000000000001",
+        "widget": {
+          "type": "countdown",
+          "config": {
+            "title": "Final sınavı",
+            "target": "2027-01-15T06:00:00.000Z",
+            "startedAt": "2026-12-01T09:00:00.000Z",
+            "showProgress": true
+          }
+        },
+        "layout": null
+      },
+      "live": {
+        "action": "update",
+        "targetId": "00000000-0000-4000-8000-000000000001",
+        "widget": {
+          "type": "countdown",
+          "config": {
+            "title": "Final sınavı",
+            "target": "2027-01-15T06:00:00.000Z",
+            "startedAt": "2026-12-01T09:00:00.000Z",
+            "showProgress": true
+          }
+        }
+      }
+    },
+    {
+      "name": "update-baslik",
+      "prompt": "Geri sayımın adını Matematik finali yap",
+      "selectedId": null,
+      "widgets": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "widget": {
+            "type": "countdown",
+            "config": {
+              "title": "Final sınavı",
+              "target": "2027-01-15T06:00:00.000Z",
+              "startedAt": "2026-12-01T09:00:00.000Z",
+              "showProgress": false
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "widget": {
+            "type": "todo",
+            "config": {
+              "title": "Bugün",
+              "items": [
+                {
+                  "id": "a1",
+                  "text": "Test raporunu bitir",
+                  "done": true
+                },
+                {
+                  "id": "a2",
+                  "text": "Markete uğra",
+                  "done": false
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "modelOutput": {
+        "action": "UPDATE",
+        "userMessage": "Başlığı değiştiriyorum.",
+        "widgetType": "countdown",
+        "widgetId": "k1",
+        "widgetConfig": {
+          "title": "Matematik finali",
+          "targetLocal": "2027-01-15T09:00",
+          "showProgress": false
+        },
+        "layout": null,
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "update",
+        "message": "Başlığı değiştiriyorum.",
+        "targetId": "00000000-0000-4000-8000-000000000001",
+        "widget": {
+          "type": "countdown",
+          "config": {
+            "title": "Matematik finali",
+            "target": "2027-01-15T06:00:00.000Z",
+            "startedAt": "2026-12-01T09:00:00.000Z",
+            "showProgress": false
+          }
+        },
+        "layout": null
+      },
+      "live": {
+        "action": "update",
+        "targetId": "00000000-0000-4000-8000-000000000001",
+        "widget": {
+          "type": "countdown",
+          "config": {
+            "title": "Matematik finali",
+            "target": "2027-01-15T06:00:00.000Z",
+            "startedAt": "2026-12-01T09:00:00.000Z",
+            "showProgress": false
+          }
+        }
+      }
+    },
+    {
+      "name": "update-boyut",
+      "prompt": "Geri sayımı büyüt",
+      "selectedId": null,
+      "widgets": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "widget": {
+            "type": "countdown",
+            "config": {
+              "title": "Final sınavı",
+              "target": "2027-01-15T06:00:00.000Z",
+              "startedAt": "2026-12-01T09:00:00.000Z",
+              "showProgress": false
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "widget": {
+            "type": "todo",
+            "config": {
+              "title": "Bugün",
+              "items": [
+                {
+                  "id": "a1",
+                  "text": "Test raporunu bitir",
+                  "done": true
+                },
+                {
+                  "id": "a2",
+                  "text": "Markete uğra",
+                  "done": false
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "modelOutput": {
+        "action": "UPDATE",
+        "userMessage": "Geri sayımı büyütüyorum.",
+        "widgetType": "countdown",
+        "widgetId": "k1",
+        "widgetConfig": null,
+        "layout": {
+          "corner": null,
+          "resize": "larger"
+        },
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "update",
+        "message": "Geri sayımı büyütüyorum.",
+        "targetId": "00000000-0000-4000-8000-000000000001",
+        "widget": {
+          "type": "countdown",
+          "config": {
+            "title": "Final sınavı",
+            "target": "2027-01-15T06:00:00.000Z",
+            "startedAt": "2026-12-01T09:00:00.000Z",
+            "showProgress": false
+          }
+        },
+        "layout": {
+          "corner": null,
+          "resize": "larger"
+        }
+      },
+      "live": {
+        "action": "update",
+        "targetId": "00000000-0000-4000-8000-000000000001",
+        "widget": {
+          "type": "countdown",
+          "config": {
+            "title": "Final sınavı",
+            "target": "2027-01-15T06:00:00.000Z",
+            "startedAt": "2026-12-01T09:00:00.000Z",
+            "showProgress": false
+          }
+        },
+        "layout": {
+          "resize": "larger"
+        }
+      }
+    },
+    {
+      "name": "update-konum",
+      "prompt": "Notu sağ üst köşeye taşı",
+      "selectedId": null,
+      "widgets": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "widget": {
+            "type": "countdown",
+            "config": {
+              "title": "Final sınavı",
+              "target": "2027-01-15T06:00:00.000Z",
+              "startedAt": "2026-12-01T09:00:00.000Z",
+              "showProgress": false
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "widget": {
+            "type": "note",
+            "config": {
+              "title": "Sunum notları",
+              "text": "Önce boş tuvali göster."
+            }
+          }
+        }
+      ],
+      "modelOutput": {
+        "action": "UPDATE",
+        "userMessage": "Notu sağ üst köşeye alıyorum.",
+        "widgetType": "note",
+        "widgetId": "k2",
+        "widgetConfig": null,
+        "layout": {
+          "corner": "top-right",
+          "resize": null
+        },
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "update",
+        "message": "Notu sağ üst köşeye alıyorum.",
+        "targetId": "00000000-0000-4000-8000-000000000003",
+        "widget": {
+          "type": "note",
+          "config": {
+            "title": "Sunum notları",
+            "text": "Önce boş tuvali göster."
+          }
+        },
+        "layout": {
+          "corner": "top-right",
+          "resize": null
+        }
+      },
+      "live": {
+        "action": "update",
+        "targetId": "00000000-0000-4000-8000-000000000003",
+        "widget": {
+          "type": "note",
+          "config": {
+            "title": "Sunum notları",
+            "text": "Önce boş tuvali göster."
+          }
+        },
+        "layout": {
+          "corner": "top-right"
+        }
+      }
+    },
+    {
+      "name": "delete",
+      "prompt": "Pomodoroyu sil",
+      "selectedId": null,
+      "widgets": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "widget": {
+            "type": "countdown",
+            "config": {
+              "title": "Final sınavı",
+              "target": "2027-01-15T06:00:00.000Z",
+              "startedAt": "2026-12-01T09:00:00.000Z",
+              "showProgress": false
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "widget": {
+            "type": "pomodoro",
+            "config": {
+              "title": "Derin çalışma",
+              "focusMinutes": 25,
+              "breakMinutes": 5
+            }
+          }
+        }
+      ],
+      "modelOutput": {
+        "action": "DELETE",
+        "userMessage": "Pomodoro kartını kaldıracağım.",
+        "widgetType": "pomodoro",
+        "widgetId": "k2",
+        "widgetConfig": null,
+        "layout": null,
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "delete",
+        "message": "Pomodoro kartını kaldıracağım.",
+        "targetId": "00000000-0000-4000-8000-000000000004"
+      },
+      "live": {
+        "action": "delete",
+        "targetId": "00000000-0000-4000-8000-000000000004"
+      }
+    },
+    {
+      "name": "clarify-tarih",
+      "prompt": "Doğum günüme geri sayım ekle",
+      "selectedId": null,
+      "widgets": [],
+      "modelOutput": {
+        "action": "ASK_CLARIFICATION",
+        "userMessage": "Tarihi bilmem gerekiyor.",
+        "widgetType": null,
+        "widgetId": null,
+        "widgetConfig": null,
+        "layout": null,
+        "clarificationQuestion": "Doğum günün hangi tarihte?",
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "clarify",
+        "message": "Doğum günün hangi tarihte?",
+        "candidateIds": []
+      },
+      "live": {
+        "action": "clarify"
+      }
+    },
+    {
+      "name": "clarify-coklu",
+      "prompt": "Notu sil",
+      "selectedId": null,
+      "widgets": [
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "widget": {
+            "type": "note",
+            "config": {
+              "title": "Sunum notları",
+              "text": "Önce boş tuvali göster."
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "widget": {
+            "type": "note",
+            "config": {
+              "title": "Alışveriş",
+              "text": "Süt, ekmek"
+            }
+          }
+        }
+      ],
+      "modelOutput": {
+        "action": "ASK_CLARIFICATION",
+        "userMessage": "İki notun var.",
+        "widgetType": null,
+        "widgetId": null,
+        "widgetConfig": null,
+        "layout": null,
+        "clarificationQuestion": "Hangi notu kastediyorsun?",
+        "candidateIds": [
+          "k1",
+          "k2"
+        ]
+      },
+      "expected": {
+        "action": "clarify",
+        "message": "Hangi notu kastediyorsun?",
+        "candidateIds": [
+          "00000000-0000-4000-8000-000000000003",
+          "00000000-0000-4000-8000-000000000005"
+        ]
+      },
+      "live": {
+        "action": "clarify"
+      }
+    },
+    {
+      "name": "unsupported",
+      "prompt": "Bana bir sosyal medya platformu kur",
+      "selectedId": null,
+      "widgets": [],
+      "modelOutput": {
+        "action": "UNSUPPORTED",
+        "userMessage": "Sosyal medya platformu kuramam; istersen fikirlerin için bir not açabilirim.",
+        "widgetType": null,
+        "widgetId": null,
+        "widgetConfig": null,
+        "layout": null,
+        "clarificationQuestion": null,
+        "candidateIds": []
+      },
+      "expected": {
+        "action": "unsupported",
+        "message": "Sosyal medya platformu kuramam; istersen fikirlerin için bir not açabilirim."
+      },
+      "live": {
+        "action": "unsupported"
+      }
+    }
+  ]
+}

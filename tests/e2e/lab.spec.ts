@@ -135,3 +135,24 @@ test.describe('telefon', () => {
     expect((await box(page, 'Final sınavı')).y).toBeGreaterThan(start.y + 100)
   })
 })
+
+test('istek adımları sırayla görünür, gizlilik ayrıntısı açılır', async ({ page }) => {
+  await page.goto('/dev/lab.html')
+  for (const step of ['Gönderiliyor', 'Çözümleniyor', 'Hazırlanıyor', 'Onayını bekliyor']) await expect(page.getByText(step, { exact: true })).toHaveCount(0)
+  await page.evaluate(() => {
+    const seen: string[] = []
+    Object.assign(window, { seen })
+    new MutationObserver(() => {
+      const now = document.querySelector('[aria-current="step"]')?.textContent
+      if (now && seen.at(-1) !== now) seen.push(now)
+    }).observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true })
+  })
+  await ask(page, 'kitap ilerlememi göster')
+  await expect(page.getByText('Saklayayım mı?')).toBeVisible()
+  expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(['Gönderiliyor', 'Çözümleniyor', 'Hazırlanıyor', 'Onayını bekliyor'])
+  await page.getByRole('button', { name: 'Vazgeç' }).click()
+  await page.getByRole('button', { name: 'Ayrıntı' }).click()
+  await expect(page.getByRole('dialog')).toContainText('T.C. kimlik numarası')
+  await page.getByRole('button', { name: 'Anladım' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})
