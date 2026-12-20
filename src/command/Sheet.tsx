@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { WIDGET_NAMES, type Widget } from '../../shared/widgets.ts'
 import type { LayoutChange, Proposal } from '../../shared/intent.ts'
 import { SIZES } from '../../shared/layout.ts'
@@ -44,7 +44,11 @@ interface Props {
 export function Sheet({ proposal, items, saving, onAccept, onReject, onChoose }: Props) {
   const ref = useRef<HTMLElement>(null)
   useEffect(() => ref.current?.focus({ preventScroll: true }), [proposal])
-  const target = 'targetId' in proposal ? items.find((i) => i.id === proposal.targetId) : undefined
+  const current = 'targetId' in proposal ? items.find((i) => i.id === proposal.targetId) : undefined
+  // Tuval, kayıt bitmeden güncellenir; pencere bu sırada onaylanan hâli göstermeyi sürdürür.
+  const [approved, setApproved] = useState(current)
+  if (!saving && approved !== current) setApproved(current)
+  const target = saving ? approved : current
   const missing = 'targetId' in proposal && (!target || target.type === 'broken')
   const before = target && target.type !== 'broken' ? widgetOf(target) : null
   const contentChanged = proposal.action === 'update' && JSON.stringify(before) !== JSON.stringify(proposal.widget)
