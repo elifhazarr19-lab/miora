@@ -2,7 +2,47 @@
 
 An AI-native personal canvas. You start with an empty canvas, describe what you need in plain Turkish, preview the widget that is proposed, and keep it only if you approve it.
 
-> **Status: in development (YZM301).** The interface, widget system, canvas interactions, Supabase connection and the Gemini endpoint are implemented. The endpoint is covered by automated tests with a fake model, and all 16 golden requests have been checked against the real model. The app is not publicly deployed yet.
+**Live demo:** https://miora-bice.vercel.app  
+**Demo video:** _to be added_
+
+| Desktop | Mobile |
+|---|---|
+| ![Canvas with four widgets on desktop](docs/screenshots/02-canvas-desktop.png) | ![The same canvas on a phone-sized screen](docs/screenshots/04-canvas-mobile.png) |
+
+![A countdown proposed by the AI, waiting for approval](docs/screenshots/03-ai-preview.png)
+
+_Screenshots are from the live deployment, with real Gemini answers and real Supabase records. The mobile view is a 390 × 844 viewport in Chrome._
+
+## Overview
+
+- **Start empty.** A new account has no widgets and no sample data.
+- **Ask in plain Turkish.** "15 Ocak 09.00'daki final sınavıma geri sayım koy" becomes a countdown proposal.
+- **Nothing is saved without approval.** Every create, update and delete is previewed first. "Hayır" or "Vazgeç" leaves no record.
+- **Arrange freely.** Drag, resize and pin cards. Phones have their own layout and move or resize cards with buttons.
+- **Edit by asking.** "Geri sayıma ilerleme çubuğu ekle" shows the card before and after the change.
+- **Come back later.** Content, position and size are stored per user.
+
+### Widget types
+
+| Type | What it does |
+|---|---|
+| `countdown` | Counts down to a date and time, with an optional progress bar |
+| `todo` | Checklist |
+| `note` | Free text |
+| `pomodoro` | Focus and break timer |
+| `clock` | Current time in a chosen time zone |
+| `link` | Saved link |
+| `progress` | Progress towards a numeric goal |
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Client | React 19, TypeScript, Vite, react-grid-layout |
+| Auth and data | Supabase Auth, Postgres with Row Level Security |
+| AI | Gemini through `@google/genai`, JSON Schema, Zod |
+| Hosting | Vercel (static client and one Node.js function) |
+| Tests | Vitest, Testing Library, PGlite, Playwright |
 
 ## Architecture
 
@@ -11,13 +51,17 @@ An AI-native personal canvas. You start with an empty canvas, describe what you 
 - **Supabase Postgres:** one table, `public.widgets`. Row Level Security decides which rows a user can reach; client code is not trusted to do that.
 - **AI endpoint:** `POST /api/intent`, a serverless function and the only place that knows the Gemini key. It returns a proposal and never writes to the database.
 
-## How a request becomes a widget
+## Authentication
+
+Sign-up and sign-in use Supabase Auth with email and password. The AI endpoint accepts no request without a valid access token: it verifies the token with Supabase on every call and answers `401` otherwise. A user id sent by the client is never trusted.
+
+## AI integration: how a request becomes a widget
 
 1. The browser sends the sentence with the user's Supabase access token.
 2. The endpoint asks Supabase who the token belongs to. A user id sent by the client is rejected.
 3. It reads that user's widgets with the same token, so RLS applies to the AI as well. The model sees short aliases such as `k1`, never database ids.
 4. It makes **one** Gemini call with a 20-second limit. A `503`, a per-minute `429` or a dropped connection is retried once; nothing else is.
-5. The answer passes two checks: Gemini is constrained by a JSON Schema, and the server validates the result again with Zod. Both come from one definition in [`server/aiSchema.ts`](server/aiSchema.ts).
+5. **JSON Schema and Zod validation:** Gemini is constrained by a JSON Schema, and the server validates the result again with Zod. Both come from one definition in [`server/aiSchema.ts`](server/aiSchema.ts).
 6. Plain code in [`server/plan.ts`](server/plan.ts) applies the rules that should not depend on a model: converting local time to UTC, asking when no date was given, and asking when two cards match.
 7. The browser validates the proposal and shows a preview. Only an explicit approval saves, changes or deletes a widget.
 
@@ -52,7 +96,7 @@ Defined in [`supabase/migrations/0001_widgets.sql`](supabase/migrations/0001_wid
 
 Run the migration once, in the Supabase SQL Editor. It is a single transaction. A second run fails with "already exists" and changes nothing.
 
-## User isolation
+## Row Level Security and user isolation
 
 RLS is enabled, with one policy per operation for the `authenticated` role:
 
@@ -64,7 +108,7 @@ RLS is enabled, with one policy per operation for the `authenticated` role:
 
 Grants are a second layer. Visitors who are not signed in (`anon`) have no privileges on the table. Signed-in users have no `UPDATE` privilege on `user_id`, so ownership cannot be changed.
 
-## Run locally
+## Local installation
 
 Requires Node.js 24.
 
@@ -73,6 +117,8 @@ npm install
 Copy-Item .env.example .env.local   # then fill in the values
 npm run dev
 ```
+
+### Environment variables
 
 | Variable | Where it is used | Secret |
 |---|---|---|
@@ -102,7 +148,7 @@ Set these in **Project Settings > Environment Variables** before the first deplo
 
 The `VITE_` values are embedded at build time, so redeploy after changing them.
 
-## Checks
+## Testing
 
 ```powershell
 npm run typecheck
@@ -117,7 +163,7 @@ npm run build
 
 `npm test` checks the access rules locally with a minimal stand-in for Supabase Auth. Only `npm run test:live` checks them on the real project with real user sessions. It deletes its widgets, but the two `miora-deneme-` accounts must be removed in the dashboard.
 
-## Known limitations
+## Limitations
 
 - **Email addresses are not verified.** Supabase's built-in mail service only delivers to project members, so *Confirm email* is off to let anyone sign up. Someone can therefore register with an address they do not own, and there is no self-service password reset. A production release needs its own SMTP provider and confirmation turned on.
 - Leaked-password protection requires a paid Supabase plan and is off.
